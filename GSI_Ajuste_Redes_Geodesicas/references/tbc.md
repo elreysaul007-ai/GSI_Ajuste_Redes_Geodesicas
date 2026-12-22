@@ -46,7 +46,7 @@ Un punto fuera de la zona del proyecto sale en zona **extendida**. Sirve para el
 | `4_Monografia_<PUNTO>.docx` y `.pdf` | `scripts/tbc_entrega.py` |
 | `5_Informe de procesamiento de lineas base.pdf` | TBC, `gnssprocessreport`; lo exporta el usuario desde el visor (Exportar > PDF) |
 
-Copiar `ejemplos/tbc_datos_ejemplo.json`, llenarlo con las E, N y elevación de `listar_puntos` y ejecutar `python scripts/tbc_entrega.py datos.json`. El script se detiene si h − H no cuadra con EGM2008 (más de 2 cm), lo que delata un geoide equivocado. Su factor combinado coincide con el de TBC a 0.001 ppm dentro de la zona.
+Copiar `ejemplos/tbc_datos_ejemplo.json` a la carpeta del trabajo (`salida`, `foto` y logos son relativos a ese archivo), llenarlo con las E, N y elevación de `listar_puntos` y ejecutar `python scripts/tbc_entrega.py datos.json`. El script se detiene si h − H no cuadra con EGM2008 (más de 2 cm), lo que delata un geoide equivocado. Su factor combinado coincide con el de TBC a 0.001 ppm dentro de la zona.
 
 **Monografía**: hoja Carta, logo GSI a la izquierda, título `MONOGRAFIA "<ESTACION>"` y debajo, en rojo, el marco: `(IGM MARGEN ROC "EPOCA 2010")`, `(IGM MARGEN ROC "EPOCA 2024")` o `(SETMIN - INRA)`. Bandas azul marino con texto blanco. Una por solución.
 

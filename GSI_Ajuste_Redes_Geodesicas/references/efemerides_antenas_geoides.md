@@ -18,7 +18,7 @@ Raíz: `https://igs.bkg.bund.de/root_ftp/IGS/products`
 - Copias en `assets/antenas/`.
 
 ### South en TBC
-- TBC reconoce la antena por `RINEXName` en `C:\Program Files (x86)\Common Files\Trimble\Config\Antenna.ini` (se lee al arrancar). Las calibraciones absolutas salen de `C:\ProgramData\Trimble\IGSConfig\ngs_antennas.atx`.
+- TBC reconoce la antena por `RINEXName` en `%CommonProgramFiles(x86)%\Trimble\Config\Antenna.ini` (se lee al arrancar). Las calibraciones absolutas salen de `%ProgramData%\Trimble\IGSConfig\ngs_antennas.atx`.
 - `SG1Z_K508A` del RINEX corresponde a **STHG1SG1Z-K508A NONE** (Galaxy G1).
 - `S82X_K508A` no existe en NGS. Se usa **STHG1S82X_T970A NONE** como sustituta; decirlo en el informe.
 - `preparar_antenas_south.py` y `preparar_receptor_sg1z.py` generan los archivos en una carpeta de salida. Respaldar los originales y copiarlos con permiso de administrador. Una actualización de TBC puede revertirlos.
@@ -33,9 +33,9 @@ Raíz: `https://igs.bkg.bund.de/root_ftp/IGS/products`
 ### Instalarlo en TBC
 TBC 5.2 no trae EGM2008 para Bolivia ni Perú. `EGM2008Global.ggf`, pese al nombre, cubre solo latitudes 41–82° N.
 1. Generar (usa el encabezado de `egm08cl.ggf`, que instala Trimble):
-   - Bolivia: `python crear_ggf_egm2008.py egm08bo.ggf "EGM 2008 Bolivia" -23.5 -9 -70 -57`
-   - Perú: `python crear_ggf_egm2008.py egm08pe.ggf "EGM 2008 Peru" -19 0.5 -82 -68`
-2. Copiar a `C:\ProgramData\Trimble\GeoData\`, con respaldo previo de `current.csd` y `CoordSystemDatabase.xml`.
+   - Bolivia: `python scripts/crear_ggf_egm2008.py egm08bo.ggf "EGM 2008 Bolivia" -23.5 -9 -70 -57`
+   - Perú: `python scripts/crear_ggf_egm2008.py egm08pe.ggf "EGM 2008 Peru" -19 0.5 -82 -68`
+2. Copiar a `%ProgramData%\Trimble\GeoData\`, con respaldo previo de `current.csd` y `CoordSystemDatabase.xml`.
 3. **Coordinate System Manager** > Modelos de geoide > Añadir: nombre, archivo, EPSG vertical 3855, datum 1027. Guardar con Ctrl+S y reiniciar TBC. TBC lee `current.csd` (binario), no el XML.
 4. Comprobar `CSDataBase().FindGeoid('EGM 2008 Bolivia')` y la N de un punto contra pyproj.
 

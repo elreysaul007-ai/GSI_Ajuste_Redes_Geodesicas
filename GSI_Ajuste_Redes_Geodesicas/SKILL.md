@@ -7,6 +7,8 @@ description: Procesamiento y ajuste de redes geodésicas GNSS de Geospatial Indu
 
 Si existe la carpeta `privado/`, lee también `privado/LEEME.md`: tiene coordenadas de control, rutas de la PC, casos resueltos y logos que no se publican.
 
+Todas las rutas de esta skill son relativas a la carpeta de este SKILL.md. Los scripts funcionan desde cualquier carpeta.
+
 ## Qué leer según la tarea
 | Tarea | Archivo |
 |---|---|

@@ -1,9 +1,10 @@
 """Anade el receptor SOUTH Galaxy G1-SG1Z a receiver.ini de TBC (mismo modelo de ruido que S82X).
 Uso: python preparar_receptor_sg1z.py carpeta_salida
 No instala: escribe receiver.ini en carpeta_salida; copiarlo con permisos de administrador tras respaldar el original."""
-import re,sys
-p=r'C:/Program Files (x86)/Common Files/Trimble/Config/receiver.ini'
-t=open(p,'rb').read().decode('latin1'); assert 'SG1Z' not in t
+import os,re,sys
+p=os.environ['CommonProgramFiles(x86)']+'/Trimble/Config/receiver.ini'
+t=open(p,'rb').read().decode('latin1')
+if 'SG1Z' in t: sys.exit('receiver.ini de TBC ya tiene SG1Z: no hay nada que hacer.')
 s=re.search(r'(?ms)^\[Galaxy G1-S82X\]\r\n.*?(?=^\[|\Z)',t).group(0)
 def rec(n):
     b=re.search(r'(?ms)^\[%s\]\r\n(.*?)(?=^\[|\Z)'%re.escape(n),t).group(1); return re.sub(r'(?m)^(RxId|Alias0|IGSReceiver|AddDate)=.*\r\n','',b).strip()

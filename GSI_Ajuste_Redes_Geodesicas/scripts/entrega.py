@@ -305,9 +305,10 @@ def f(v, dec):
 
 # ------------------------------------------------------------------ PDF
 def edge():
+    disco = os.environ.get("SystemDrive", "C:")
     # Claude y Codex arrancan los MCP con pocas variables de entorno: mejor el registro y rutas fijas
     for n, e in (("msedge.exe", r"Microsoft\Edge\Application\msedge.exe"), ("chrome.exe", r"Google\Chrome\Application\chrome.exe")):
-        rutas = [os.path.join(p, e) for p in (r"C:\Program Files (x86)", r"C:\Program Files", os.environ.get("LOCALAPPDATA", ""))]
+        rutas = [os.path.join(p, e) for p in (disco + r"\Program Files (x86)", disco + r"\Program Files", os.environ.get("LOCALAPPDATA", ""))]
         for raiz in (winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CURRENT_USER):
             try:
                 rutas.insert(0, winreg.QueryValue(raiz, r"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths" + "\\" + n).strip('"'))

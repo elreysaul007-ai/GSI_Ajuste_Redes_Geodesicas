@@ -3,7 +3,7 @@ Uso: python preparar_antenas_south.py carpeta_atx carpeta_salida
 .ife = PCV absoluta del ATX; .ngs/.pct = relativa (se suma el desplazamiento constante que usa Trimble,
 deducido de sus propias tablas de STHG1S82X). No instala: solo escribe en carpeta_salida."""
 import re,sys,os,glob
-CFG=r'C:/Program Files (x86)/Common Files/Trimble/Config/'
+CFG=os.environ['CommonProgramFiles(x86)']+'/Trimble/Config/'
 src,out=sys.argv[1:3]; os.makedirs(out,exist_ok=True)
 def atx(p):
     r={};f=None
@@ -11,7 +11,7 @@ def atx(p):
         tag=l[60:].strip()
         if tag=='START OF FREQUENCY': f=l.split()[0]
         elif tag=='NORTH / EAST / UP' and f: r[f]=[list(map(float,l[:30].split()))]
-        elif l.strip().startswith('NOAZI'): r[f].append(list(map(float,l.split()[1:])))
+        elif l.strip().startswith('NOAZI') and f: r[f].append(list(map(float,l.split()[1:])))
         elif tag=='END OF FREQUENCY': f=None
         elif tag=='TYPE / SERIAL NO': name=l[:20].rstrip()
     return name,r['G01'],r['G02']
@@ -61,7 +61,8 @@ AZ=0
 '''%(Z[0],src,*T[0][0],*T[0][1],f(T[1][0]),f(T[1][1]))
     open(f'{out}/sthg1sg1z.{ext}','w',newline='\r\n',encoding='latin1').write(s)
 esc('ife',I,'NGS ATX (absoluta)'); esc('ngs',N,'Converted from Absolute calibration'); esc('pct',N,'Copied from NGS')
-t=open(CFG+'Antenna.ini','rb').read().decode('latin1'); assert 'SG1Z' not in t
+t=open(CFG+'Antenna.ini','rb').read().decode('latin1')
+if 'SG1Z' in t: sys.exit('Antenna.ini de TBC ya tiene SG1Z: no hay nada que hacer.')
 s=re.search(r'(?ms)^\[STH Galaxy G1-S82X\]\r\n.*?AddDate=[^\r]*\r\n',t).group(0)
 s2=s.replace('RINEXName=STHG1S82X_T970A NONE\r\n','RINEXName=STHG1S82X_T970A NONE\r\nRINEXName=S82X_K508A\r\n'); assert s2!=s
 z=s.replace('S82X_T970A','SG1Z-K508A').replace('G1-S82X','G1-SG1Z').replace('sthg1s82x','sthg1sg1z')
