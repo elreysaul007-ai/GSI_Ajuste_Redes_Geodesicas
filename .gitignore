@@ -1,0 +1,27 @@
+# Datos de clientes y de la empresa: nunca se publican
+privado/
+
+# Trabajo
+resultado_ejemplo/
+__pycache__/
+*.pyc
+~$*
+Thumbs.db
+desktop.ini
+
+# Datos GNSS y proyectos
+*.[0-9][0-9][oOdDnNgGlLpP]
+*.rnx
+*.crx
+*.sp3
+*.SP3
+*.Z
+*.gz
+*.zip
+*.rar
+*.vce
+*.iprj
+*.jxl
+*.ggf
+*.csd
+DATOS_PROYECTO.xlsx

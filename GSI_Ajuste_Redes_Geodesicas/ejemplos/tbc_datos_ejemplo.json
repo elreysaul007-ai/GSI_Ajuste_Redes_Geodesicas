@@ -1,0 +1,28 @@
+{
+  "_ayuda": "DATOS FICTICIOS. Este/Norte y H (EGM2008) salen de TBC tras el ajuste; se puede dar h elipsoidal en vez de H. Rutas relativas a este archivo. Los campos de monografia que falten se escriben POR CONFIRMAR.",
+  "titulo": "AJUSTE CORS EJEMPLO",
+  "marco": "IGM MARGEN ROC \"EPOCA 2024\"",
+  "zona": "19S",
+  "institucion": "GEOSPATIAL INDUSTRY",
+  "vce": "AJUSTE_EJEMPLO.vce",
+  "fecha_obs": "15/07/2026",
+  "fecha": "20/07/2026",
+  "estadistica": "factor de referencia 1.00, Chi² 95% aprobado",
+  "efemerides": "Finales IGS",
+  "antenas": "NGS absoluta",
+  "salida": "resultado_ejemplo",
+  "lineas": [["CORS_EJ", "BASE_A"], ["CORS_EJ", "BASE_B"], ["CORS_EJ", "BASE_C"]],
+  "puntos": [
+    {
+      "punto": "CORS_EJ", "clase": "Ajustado", "este": 640000.123, "norte": 7765000.456, "H": 3660.789,
+      "monografia": {
+        "instalacion": "JULIO 2026", "dpto": "EJEMPLO", "prov": "EJEMPLO", "mpio": "EJEMPLO", "alt_ant": "0.000",
+        "rec_marca": "TRIMBLE", "rec_modelo": "NETR9", "ant_marca": "TRIMBLE", "ant_modelo": "TRM57971.00 NONE",
+        "comentario": "LA ESTACIÓN CORS OPERA CON COORDENADAS REFERIDAS A LA ÉPOCA 2024 (ITRF2020)."
+      }
+    },
+    {"punto": "BASE_A", "clase": "Control", "este": 610000.0, "norte": 7800000.0, "H": 3700.0},
+    {"punto": "BASE_B", "clase": "Control", "este": 690000.0, "norte": 7790000.0, "H": 3800.0},
+    {"punto": "BASE_C", "clase": "Control", "este": 645000.0, "norte": 7710000.0, "H": 3680.0}
+  ]
+}

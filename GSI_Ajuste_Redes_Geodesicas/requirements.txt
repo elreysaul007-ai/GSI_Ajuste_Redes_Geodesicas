@@ -1,0 +1,10 @@
+numpy
+openpyxl
+pyproj
+matplotlib
+contextily
+python-docx
+Pillow
+pymupdf
+opencv-python
+pywin32; sys_platform == 'win32'
